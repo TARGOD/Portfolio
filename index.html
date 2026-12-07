@@ -98,7 +98,7 @@ html.to-anime body{animation:toanime .9s forwards}
 .chip:hover{color:var(--text);border-color:var(--line2)}
 .meta{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:14px}
 .meta b{color:var(--mute);font-weight:400}
-.legend{position:absolute;right:24px;bottom:24px;z-index:3;display:flex;gap:2px;padding:5px;border-radius:12px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
+.legend{position:absolute;right:24px;bottom:24px;z-index:3;display:flex;gap:2px;padding:5px;border-radius:12px;flex-wrap:wrap;justify-content:flex-end;max-width:min(60vw,calc(50vw - 130px))}
 .legend.gone{pointer-events:none}
 .legend button{background:none;border:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font-size:12.5px;color:var(--mute)}
 .legend button:hover,.legend button.on{background:rgba(255,255,255,.07);color:var(--text)}
@@ -185,7 +185,7 @@ html.to-anime body{animation:toanime .9s forwards}
 #journey{position:relative;height:100vh;border-top:1px solid var(--line)}
 .jstage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:min(470px,38vw) 1fr;gap:3vw;padding:92px 4vw 26px 6vw;overflow:hidden;
   background:radial-gradient(900px 600px at 75% 40%,rgba(180,140,255,.06),transparent 70%)}
-.jleft{display:flex;flex-direction:column;min-height:0}
+.jleft{display:flex;flex-direction:column;min-height:0;min-width:0}
 .jleft .h2{font-size:clamp(34px,3.8vw,56px)}
 .jcard{margin-top:6px;border-radius:18px;padding:22px 22px 18px;border:1px solid var(--line);background:var(--glass);position:relative;--c:#7af5ff}
 .jcard::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
@@ -204,16 +204,29 @@ html.to-anime body{animation:toanime .9s forwards}
 .jdots button i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--c);transition:all .3s}
 .jdots button.done i{background:var(--c);opacity:.6}
 .jdots button.on{color:var(--text)} .jdots button.on i{background:var(--c);box-shadow:0 0 12px var(--c);opacity:1}
-.jright{display:flex;flex-direction:column;min-height:0;gap:10px}
+.jright{display:flex;flex-direction:column;min-height:0;min-width:0;gap:10px}
 .jrun{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--mute);padding:10px 14px;border-radius:12px}
 .jrun b{color:var(--text);font-weight:500}
 .jrep{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--cyan);border:1px solid rgba(122,245,255,.35);border-radius:7px;padding:4px 9px;background:none}
 .jrep:hover{background:rgba(122,245,255,.12)}
 .jrun .live{color:var(--green)} .jrun .live::before{content:"● "}
-.jchart{flex:1;min-height:0;position:relative}
-#jcv{position:absolute;inset:0;width:100%;height:100%}
-.jlog{font-family:var(--mono);font-size:11.5px;line-height:1.75;padding:10px 14px;border-radius:12px;min-height:112px;margin-bottom:56px}
-.jlog .ok{color:var(--green)} .jlog b{color:var(--text);font-weight:500} .jlog .f{color:#ffd28a} .jlog .cur{color:var(--cyan)} .jlog .dim{color:var(--dim)}
+.jtl{flex:1;min-height:0;position:relative;border-radius:16px;padding:14px 130px 14px 16px;margin-bottom:56px;display:flex;flex-direction:column;justify-content:space-between}
+.jrail{position:absolute;width:2px;margin-left:-1px;background:rgba(255,255,255,.08);border-radius:2px;pointer-events:none}
+.jrail i{position:absolute;left:0;top:0;width:100%;border-radius:2px;background:linear-gradient(180deg,#cfd6e6,#b48cff 30%,#59d0ff 60%,#7af5ff);box-shadow:0 0 10px rgba(122,245,255,.5)}
+.jrow{position:relative;display:flex;gap:16px;align-items:center;text-align:left;background:none;border:0;color:inherit;padding:6px 10px 6px 4px;border-radius:10px;font:inherit;cursor:pointer;transition:background .2s}
+.jrow:hover{background:rgba(255,255,255,.04)}
+.jrow .dm{flex:none;width:12px;height:12px;margin:0 3px;transform:rotate(45deg);border:1.5px solid rgba(255,255,255,.3);background:#0b0c12;transition:all .3s;position:relative;z-index:1}
+.jrow.done .dm{background:var(--c);border-color:var(--c)}
+.jrow.on .dm{background:var(--c);border-color:var(--c);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 0 16px var(--c);transform:rotate(45deg) scale(1.25)}
+.jrow.fut .dm{border-style:dashed}
+.jm{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.jh{display:flex;gap:10px;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.jh b{font-weight:500;color:var(--mute)} .jh .dt{margin-left:auto;white-space:nowrap}
+.jrow.on .jh b,.jrow.on .jh .tg{color:var(--c)}
+.jt{font-size:17px;font-weight:650;letter-spacing:-.015em;color:rgba(239,236,228,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.jrow.done .jt{color:rgba(239,236,228,.72)} .jrow.on .jt{color:var(--text)}
+.js{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.js .ok{color:var(--green)} .js .f{color:#ffd28a} .js .now{color:var(--cyan)}
 
 /* ---------- portal ---------- */
 #portal{position:fixed;inset:0;z-index:58;background:#05060a;clip-path:circle(0px at var(--ox,50%) var(--oy,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1);pointer-events:none;--c:#7af5ff;display:flex;flex-direction:column}
@@ -394,16 +407,20 @@ footer b{color:var(--mute);font-weight:400}
   #journey{height:100vh}
   .jstage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;padding:68px 14px 14px}
   .jleft .h2{font-size:28px;margin:6px 0 8px}
-  .jleft .lede,.jlog,.jtags{display:none}
-  .jcard{padding:16px 16px 14px;height:280px;display:flex;flex-direction:column}
+  .jleft .lede,.jtags,.jdots{display:none}
+  .jcard{padding:14px 16px 12px;height:236px;display:flex;flex-direction:column}
   .jcard .enter{margin-top:auto;align-self:flex-start}
   .jcard h3{font-size:22px;margin:8px 0 4px}
   .jcard p{font-size:13.5px;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .enter{margin-top:8px;padding:8px 14px;font-size:13px}
   .jdots{margin-top:10px;gap:0;justify-content:space-between;flex-wrap:nowrap}
   .jdots button{min-width:0;flex:1} .jdots span{display:none}
-  .jrun{gap:12px;font-size:10.5px;padding:8px 12px} .jrun span:nth-child(n+4){display:none} .jrep{margin-left:auto}
-  .jchart{min-height:200px}
+  .jrun{gap:12px;font-size:10.5px;padding:8px 12px} .jrun span:nth-child(1),.jrun span:nth-child(n+4){display:none} .jrep{margin-left:auto}
+  .jtl{margin-bottom:0;padding:8px 58px 8px 8px;border-radius:12px}
+  .jrow{padding:2px 6px 2px 2px;gap:12px}
+  .jrow .dm{width:10px;height:10px}
+  .jrow .jh,.jrow .js{display:none}
+  .jt{font-size:13px}
   .det-grid{display:flex;flex-direction:column;gap:14px}
   .det-left,.det-right{display:contents}
   .det-left .eyebrow{order:1} .det-left .h2{order:2} .doctabs{order:4} .doc{order:5} .heads{order:6} .qcard{order:7} .mxrow{order:8}
@@ -521,14 +538,13 @@ footer b{color:var(--mute);font-weight:400}
     <div class="jleft">
       <div class="eyebrow"><b>03</b>THE JOURNEY</div>
       <h2 class="h2">Training run: <em>me.</em></h2>
-      <p class="lede">It trains itself as you arrive: capability only goes up. Every milestone is a saved checkpoint. <b>Click a ◆ or "Enter"</b> to step inside one.</p>
+      <p class="lede">It trains itself as you arrive: capability only goes up. Every milestone is a saved checkpoint. <b>Click any checkpoint</b> to step inside it.</p>
       <div class="jcard" id="jcard"></div>
       <div class="jdots" id="jdots"></div>
     </div>
     <div class="jright">
       <div class="jrun glass"><span>run <b>vijay-bhat/career</b></span><span class="live">training</span><span>ckpt <b id="jstep">ckpt-0</b></span><span>capability <b id="jloss">0.12</b> ↑</span><span>optimizer <b>curiosity</b></span><button id="jReplay" class="jrep">↺ replay</button></div>
-      <div class="jchart" id="jchart"><canvas id="jcv"></canvas></div>
-      <div class="jlog glass" id="jlog"></div>
+      <div class="jtl glass" id="jtl"></div>
     </div>
   </div>
 </section>

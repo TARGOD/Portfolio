@@ -145,7 +145,7 @@ const SiteNav = (() => {
     C.log(`${C.fn("zone.enter", C.str(z.k ? "tour/"+z.k : z.z))}`, "zone");
     if (z.z === "chapter"){ const c = CHAPTERS.find(c => c.k === z.k); Space.setMode("chapter", c.k, c.focus); Bot.say(c.say, 3.2); }
     else if (z.z === "hero"){ Space.setMode("hero"); if (prev.z === "chapter") Bot.say("Back to the full map.", 1.8); }
-    if (z.z === "journey" && !said.journey && !L.stacked){ said.journey = 1; Bot.say("My training run. Scroll to train, click a ◆ to step inside.", 3.6); }
+    if (z.z === "journey" && !said.journey && !L.stacked){ said.journey = 1; Bot.say("My training run. Click any checkpoint to step inside.", 3.6); }
     if (z.z === "detail"){ Bot.say(said.detail ? "Back to reading." : (L.stacked ? "Tap any word. You're the query now." : "Hover any word. You're the query now."), 2.8); said.detail = 1; }
     if (z.z === "contact") Bot.say("Your move. Say hi! 👋", 3.4);
   }
@@ -167,8 +167,8 @@ const SiteNav = (() => {
         break; }
       case "journey": {
         const jp = Journey.point();
-        if (jp){ if (L.stacked) Bot.target(Math.min(W-46, jp.x + 70), Math.max(Journey.chartTop() + 48, jp.y - 70)); else Bot.target(jp.x - 8, jp.y - 100*Bot.b.s);
-          b.look = jp; b.beam = {x:jp.x, y:jp.y, r:10, color:jp.color}; } else b.beam = null;
+        // the robot rides beside the current checkpoint row, in the space kept free on the timeline's right
+        if (jp){ Bot.target(jp.x - (L.stacked ? 30 : 64), L.stacked ? Math.min(jp.y - 4, H - 150) : jp.y - 10); b.look = {x:jp.x - 260, y:jp.y}; } b.beam = null;
         break; }
       case "detail": {
         const qp = Att.queryPoint(), lane = Math.max(110, L.storyTop - sy - 58);

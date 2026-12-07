@@ -393,7 +393,7 @@ body.overdrive #world{animation:od .12s infinite}
         </div>
         <div class="sys-st" id="stats">
           <div class="st"><span>PAPERS · IEEE</span><span class="pips" data-n="1" data-max="3"></span><span class="v" data-to="1">0</span></div>
-          <div class="st"><span>PROJECTS</span><span class="pips" data-n="3" data-max="4"></span><span class="v" data-to="3">0</span></div>
+          <div class="st"><span>PROJECTS</span><span class="pips" data-n="2" data-max="4"></span><span class="v" data-to="2">0</span></div>
           <div class="st"><span>AGENT FRAMEWORKS</span><span class="pips" data-n="3" data-max="4"></span><span class="v" data-to="3">0</span></div>
           <div class="st"><span>PROMOTIONS</span><span class="pips" data-n="2" data-max="3"></span><span class="v" data-to="2">0</span></div>
           <div class="st"><span>CGPA</span><span class="bar" data-w="86"><i></i></span><span class="v">8.6</span></div>
@@ -644,7 +644,7 @@ const EPS = [
   {k:"覚醒", t:"Awakening", sub:"Converted to full-time AI Engineer", art:"awaken", c:"#ff1f4b", big:true, meta:"GOOGLE ADK · LANGGRAPH · LANGCHAIN · RAG · MCP · TALLY · LANGSMITH",
    lines:[["NARRATOR","The internship ends. The conversion begins."],["NARRATOR","Full-time AI Engineer. Agents on Google ADK, LangGraph and LangChain. RAG pipelines that stay grounded. MCP + Tally to validate the books."],["VIJAY","Every step traced in LangSmith. No mysteries in production."]]},
   {k:"昇格", t:"Ascension", sub:"Promoted to AI Product Engineer", art:"ascend", c:"#ffcf4a", meta:"COLLIGENCE RESEARCH · RECENTLY",
-   lines:[["NARRATOR","And then, recently… a promotion."],["NARRATOR","AI Product Engineer: from building agents to shaping the AI products they live in."],["UNIT-VB","LEVEL UP! New title acquired: 『AI Product Engineer』."]]},
+   lines:[["NARRATOR","And then, recently… a promotion."],["NARRATOR","AI Product Engineer: from building agents to shaping the AI products they live in."],["UNIT-VB","LEVEL UP! New title acquired: 『AI Product Engineer』."],["NARRATOR","His current quest, still in progress: an AI interviewer you talk to. It reads the résumé and the job, asks by voice, listens, and scores every answer."]]},
   {k:"次回", t:"Next Episode", sub:"A new problem. A new team. Yours?", art:"next", c:"#7a0dff", big:true, meta:"次回予告 · TO BE CONTINUED",
    lines:[["NARRATOR","Next episode…"],["NARRATOR","A new problem. A new team. Maybe… yours?"],["VIJAY","Let's build the next one."]],
    end:[["✉ Email Vijay", "mailto:"+LINKS.email],["Summon him ↓", "#finale"]]}
@@ -798,14 +798,14 @@ const Scene = (() => {
 
 /* ===== powers ===== */
 const POW = [
-  {k:"召喚", n:"Agent Summoning", el:"AGENTS", c:"#ffb454", d:"Summons multi-agent workflows that plan multi-step tasks, route work to specialised tools and keep state.", src:"Colligence · Agent Orchestration", tags:"Google ADK · LangGraph · LangChain · multi-agent"},
+  {k:"召喚", n:"Agent Summoning", el:"AGENTS", c:"#ffb454", d:"Summons multi-step agent workflows that call tools, keep state and plug into real business systems, with a human in the loop.", src:"Colligence Research", tags:"Google ADK · LangGraph · LangChain · multi-agent"},
   {k:"千里眼", n:"Retrieval Sight", el:"RETRIEVAL", c:"#59d0ff", d:"Finds the answer inside a mountain of documents, and grounds every word in a source.", src:"Colligence Research", tags:"RAG · embeddings · vector retrieval"},
-  {k:"契約", n:"Tool Pact", el:"INTEGRATION", c:"#5fe3a1", d:"Binds LLMs to real business systems, with controlled tool execution.", src:"Colligence · ERP project", tags:"MCP · enterprise APIs · tool calling"},
-  {k:"帳簿", n:"Ledger Oracle", el:"FINANCE", c:"#ffcf4a", d:"Reads the books through Tally's XML interface and validates every report.", src:"ERP Audit Assistant", tags:"Tally XML · Trial Balance · P&L · Ledger"},
+  {k:"契約", n:"Tool Pact", el:"INTEGRATION", c:"#5fe3a1", d:"Binds LLMs to real business systems: enterprise data and operations, exposed as tools.", src:"Colligence · ERP project", tags:"MCP · enterprise systems · tool calling"},
+  {k:"帳簿", n:"Ledger Oracle", el:"FINANCE", c:"#ffcf4a", d:"Reads the books through Tally's XML API, then extracts and validates every report.", src:"ERP Audit Assistant", tags:"Tally XML · Trial Balance · P&L · Ledger"},
   {k:"心眼", n:"Heart's Eye", el:"VISION", c:"#ff1f4b", d:"Looks into the retina and predicts the heart's risk. 95% reported accuracy.", src:"IEEE · ICCTDC 2025", tags:"CNN · DenseNet121 · retinal images"},
-  {k:"鍛錬", n:"Model Reforging", el:"MODELS", c:"#b48cff", d:"Reforges a pretrained model for a domain, then tests it on real cases.", src:"Domain LLM project", tags:"PEFT/LoRA · PyTorch · Hugging Face"},
-  {k:"起源", n:"Genesis Spark", el:"ORIGIN", c:"#ff2fa0", d:"The first spell: talking to GPT until a language model of his own existed.", src:"College · the spark", tags:"GPT · small LM · fine-tuning"},
-  {k:"見切り", n:"Trace Vision", el:"OBSERVABILITY", c:"#cfd6e6", d:"Sees every step an agent takes, and exactly where it failed.", src:"Colligence · LangSmith", tags:"LangSmith · tracing · workflow evals"},
+  {k:"鍛錬", n:"Model Reforging", el:"MODELS", c:"#b48cff", d:"Reforges a pretrained model for a domain with PEFT/LoRA, then runs it inside real workflows.", src:"ERP Audit Assistant", tags:"PEFT/LoRA · PyTorch · Hugging Face"},
+  {k:"声", n:"Voice Summons", el:"VOICE", c:"#ff2fa0", d:"Calls up an interviewer made of voice: it reads the résumé and the job, asks, listens, adapts, then scores every answer. Still being forged.", src:"Voice Interview Agent · in progress", tags:"WebRTC · WebSocket · STT/TTS · LangGraph"},
+  {k:"見切り", n:"Trace Vision", el:"OBSERVABILITY", c:"#cfd6e6", d:"Sees every step an agent takes, and exactly where it failed.", src:"Colligence · LangSmith", tags:"LangSmith · tracing · LLM evaluation"},
   {k:"鉄壁", n:"Iron Backend", el:"ENGINEERING", c:"#ff6b8b", d:"APIs and databases that don't fall over when the agents get busy.", src:"Code Origin → today", tags:"Python · FastAPI · REST · PostgreSQL · Docker"}
 ];
 $("#cards").innerHTML = POW.map((p,i) => `<div class="card" data-i="${i}" style="--c:${p.c}" tabindex="0" role="button" aria-label="Cast ${p.n}"><div class="card-in"><div class="foil"></div>

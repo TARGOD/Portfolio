@@ -125,7 +125,7 @@ const Space = (() => {
     });
     const loaded = N.filter(n => n.appear >= 1).length;
     const meta = loaded < N.length ? `projecting <b>${N.length}</b> items → 2D … <b>${loaded}</b>/${N.length}`
-                                   : `<b>${N.length}</b> items · <b>6</b> clusters · TF-IDF search, runs in your browser`;
+                                   : `<b>${N.length}</b> items · <b>${Object.keys(CL).length - 1}</b> clusters · TF-IDF search, runs in your browser`;
     if (meta !== lastMeta){ lastMeta = meta; $("#meta").innerHTML = meta; }
   }
 

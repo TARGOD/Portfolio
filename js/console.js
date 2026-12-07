@@ -18,10 +18,10 @@ const Console = (() => {
 
   const fn = (name, args="") => `<span class="fn">${name}</span>(${args})`;
   const ok = s => `<span class="ok">${s}</span>`, bad = s => `<span class="bad">${s}</span>`, str = s => `<span class="s">"${esc(s)}"</span>`;
-  const DOCKEY = {story:"about", about:"about", paper:"paper", ieee:"paper", agents:"agentsP", orchestration:"agentsP", erp:"erp", tally:"erp", lora:"lora", llm:"lora", colligence:"coll", work:"coll", origin:"intern", intern:"intern", codeorigin:"intern"};
+  const DOCKEY = {story:"about", about:"about", paper:"paper", ieee:"paper", agents:"coll", voice:"voice", interview:"voice", erp:"erp", tally:"erp", lora:"erp", colligence:"coll", work:"coll", origin:"intern", intern:"intern", codeorigin:"intern"};
   const HELP = [
     ["help","this list"], ["ls","list sections"], ["goto <section>","space · tour · journey · detail · contact"],
-    ["search <query>","embed a query into the latent space"], ["open <doc>","story · paper · agents · erp · lora · colligence · origin"],
+    ["search <query>","embed a query into the latent space"], ["open <doc>","story · paper · colligence · voice · erp · origin"],
     ["ckpt <0-7>","enter a journey checkpoint"], ["paper","enter the IEEE checkpoint"], ["slm","train a toy language model"],
     ["head <1-5>","switch attention head"], ["poke","bother the robot"], ["hire","you know what this does"], ["anime","???"], ["clear","clear the trace"]
   ];

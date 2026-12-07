@@ -33,7 +33,8 @@ const CL = {
   models:    {name:"Models",               color:"#b48cff", c:[460,-20]},
   finance:   {name:"Enterprise & Finance", color:"#5fe3a1", c:[-250,280]},
   eng:       {name:"Engineering",          color:"#ff6b8b", c:[200,300]},
-  obs:       {name:"Observability",        color:"#cfd6e6", c:[-500,30]}
+  obs:       {name:"Observability",        color:"#cfd6e6", c:[-500,30]},
+  voice:     {name:"Voice AI",             color:"#ff8fd8", c:[560,250]}
 };
 
 /* ===== latent space: nodes ===== */
@@ -41,7 +42,7 @@ const NODES = [];
 const addNode = (id,label,cl,kind,kw,detail,extra={}) => NODES.push({id,label,cl,kind,kw,detail,...extra});
 
 addNode("vijay","Vijay Bhat","core","self","vijay bhat ai product engineer about who summary profile overview bangalore",
-  "AI Product Engineer at Colligence Research. IEEE-published, building agents, retrieval systems and enterprise integrations on real business systems.",
+  "AI Product Engineer at Colligence Research and IEEE-published. Builds LLM-powered applications, agentic systems and enterprise AI on real business systems.",
   {fixed:[0,0], sub:"AI Product Engineer · Bengaluru"});
 addNode("svit","Sai Vidya Inst. of Tech.","core","org","sai vidya institute technology svit college education information science student degree class 2025 bengaluru university vtu","",
   {fixed:[185,-150], sub:"B.E. Information Science · July 2025 · CGPA 8.6/10", full:"Sai Vidya Institute of Technology", bullets:[
@@ -49,131 +50,138 @@ addNode("svit","Sai Vidya Inst. of Tech.","core","org","sai vidya institute tech
   "Where it started: Information Science & Engineering, Bengaluru.",
   "Talked to GPT until I built a small language model of my own, then fine-tuned many more.",
   "Final-year research published at IEEE ICCTDC 2025 with my project mates."]});
-addNode("colligence","Colligence Research","core","org","colligence research job work current ai engineer product engineer intern experience production enterprise compound ai startup","",
+addNode("colligence","Colligence Research","core","org","colligence research job work current ai engineer product engineer intern experience production enterprise compound ai startup agents orchestration multi agent","",
   {fixed:[-90,-120], sub:"Intern → AI Engineer → AI Product Engineer · Feb 2025 – now", bullets:[
   "Joined Feb 2025 as AI Engineer Intern, converted to full-time AI Engineer, recently promoted to AI Product Engineer.",
-  "Agent workflows on Google ADK, LangGraph and LangChain: tool calling, state management, external business systems.",
-  "RAG pipelines: document ingestion, embeddings, retrieval, context assembly and grounded response generation.",
-  "MCP tools + enterprise APIs: accounting operations, financial-report validation, workflow tracing with LangSmith."]});
+  "Enterprise AI applications with Python, LLMs, REST APIs and PostgreSQL that automate business and accounting workflows.",
+  "Multi-step agent workflows on Google ADK, LangGraph and LangChain: tool calling, state management and integrations with external business systems.",
+  "RAG pipelines: document ingestion, embedding generation, vector retrieval and context assembly for knowledge-grounded responses.",
+  "MCP-based integrations that expose enterprise data sources and business operations as tools for LLM-powered applications.",
+  "Structured data validation and automated report checking for financial operations; LangSmith tracing and evaluation to debug tool interactions and improve reliability."]});
 addNode("codeorigin","Code Origin","core","org","code origin internship intern backend experience web","",
   {fixed:[130,175], sub:"Backend Developer Intern · Nov 2023 – Jan 2024", bullets:[
-  "Developed REST APIs and integrated relational databases to implement backend functionality for web applications.",
-  "Implemented server-side business logic and data handling for application features."]});
+  "Developed REST API endpoints and integrated relational databases to support backend functionality for web applications.",
+  "Implemented server-side business logic, database operations and data handling for application features."]});
 addNode("p_paper","IEEE Paper","models","project","ieee paper publication cnn retinal images cardiovascular risk heart deep learning medical imaging research icctdc conference densenet","",
   {fixed:[345,-190], sub:"IEEE · ICCTDC 2025 · Hassan, India", full:"Cardiovascular Risk Prediction System Using Retinal Images", bullets:[
   "CNN-based binary classifier that reads blood-vessel structures and anomalies in retinal images.",
   "Predicts cardiovascular risk non-invasively; integrated into a web GUI for healthcare professionals.",
   "Reported 95% accuracy. Co-authored with Anisha Gazi, Sanjana Gopal Hegde, Vineetha Maiya U and Priya Arundhati."]});
-addNode("p_agents","Agent Orchestration","agents","project","project enterprise agent orchestration workflow automation agents tools multi step","",
-  {fixed:[-340,-30], sub:"Project · Python · Google ADK · LangGraph · LangChain · MCP · LangSmith", full:"Enterprise Agent Orchestration & Workflow Automation", bullets:[
-  "Architected modular multi-agent workflows that coordinate multi-step tasks, route work to specialised tools and interact with external business APIs.",
-  "Workflow state management, structured outputs, context passing and controlled tool execution.",
-  "LangSmith tracing and workflow evaluations to debug tool interactions, inspect failures and improve reliability."]});
-addNode("p_erp","ERP Audit Assistant","finance","project","project erp accounting intelligence audit assistant tally flutter finance mcp llm","",
-  {fixed:[-120,175], sub:"Project · Flutter · Python · PostgreSQL · Tally XML · MCP · LLMs", full:"AI-Powered ERP Accounting Intelligence & Audit Assistant", bullets:[
-  "Flutter app for ledger management, accounting workflows, financial reporting and management insights.",
-  "Python connector over Tally's XML interface + MCP tools to retrieve financial data, execute supported operations and extract reports.",
-  "Validated Trial Balance, Profit & Loss, Balance Sheet and Ledger reports; AI-assisted accounting queries and audit support."]});
-addNode("p_lora","Domain LLM Fine-Tuning","models","project","project domain specific llm fine tuning inference lora peft model training","",
-  {fixed:[310,60], sub:"Project · Python · PyTorch · HF Transformers · PEFT/LoRA", full:"Domain-Specific LLM Fine-Tuning & Inference System", bullets:[
-  "Prepared domain-specific datasets and fine-tuning workflows to adapt pretrained LMs to specialised business tasks.",
-  "Evaluated responses against representative test cases for task accuracy and instruction following.",
-  "Integrated inference into application workflows; worked with DevOps on deployment configuration and runtime readiness."]});
+addNode("p_erp","ERP Audit Assistant","finance","project","project erp accounting intelligence audit assistant tally flutter finance mcp llm lora fine tuning","",
+  {fixed:[-120,175], sub:"Project · Python · Flutter · PostgreSQL · Tally XML · MCP · LLMs · PEFT/LoRA", full:"AI-Powered ERP Accounting Intelligence & Audit Assistant", bullets:[
+  "Python integration layer connecting Tally ERP to AI applications through MCP tools: structured financial data retrieval and supported accounting operations.",
+  "Report extraction and validation for Trial Balance, Profit & Loss, Balance Sheet and Ledger reports, supporting accounting and audit work.",
+  "Pretrained language models adapted with PEFT/LoRA fine-tuning for domain tasks, with model inference integrated into the workflows.",
+  "Flutter app for ledger management, accounting workflows, financial reporting and AI-assisted business queries."]});
+addNode("p_voice","Voice Interview Agent","voice","project","project real time ai voice interview assessment agent speech candidate resume job description webrtc websocket hiring recruiter in progress","",
+  {fixed:[330,130], sub:"Project · in progress · Python · FastAPI · LangGraph · WebRTC · WebSocket · STT/TTS · PostgreSQL", full:"Real-Time AI Voice Interview & Assessment Agent", bullets:[
+  "In progress. Analyses a candidate's résumé and the job description to generate personalised technical and behavioural interview questions.",
+  "Real-time voice conversation with speech-to-text and text-to-speech, context management and adaptive follow-up questions.",
+  "Evaluation pipeline that scores answers for relevance, technical correctness and completeness, then writes structured feedback and an assessment report."]});
 
-addNode("adk","Google ADK","agents","skill","google adk agent development kit agents framework orchestration","Agent framework used at Colligence Research and in the Agent Orchestration project.");
-addNode("langgraph","LangGraph","agents","skill","langgraph graph stateful agents orchestration workflow","Stateful agent graphs: workflow state, context passing and controlled tool execution.");
+addNode("adk","Google ADK","agents","skill","google adk agent development kit agents framework orchestration","Agent framework used at Colligence Research.");
+addNode("langgraph","LangGraph","agents","skill","langgraph graph stateful agents orchestration workflow","Stateful agent graphs at work, and the conversation flow of the voice interview agent.");
 addNode("langchain","LangChain","agents","skill","langchain chains agents tools llm framework","LLM application framework used alongside ADK and LangGraph.");
-addNode("toolcall","Tool calling","agents","skill","tool calling function calling tools agents invoke call","Agents that invoke specialised tools and external business APIs.");
-addNode("orch","Workflow orchestration","agents","skill","workflow orchestration automation coordination agents automate","Coordinating multi-step tasks across specialised agents and tools.");
+addNode("toolcall","Tool calling","agents","skill","tool calling function calling tools agents invoke call","Tool and function calling into specialised tools and external business systems.");
+addNode("orch","Agent orchestration","agents","skill","agent orchestration workflow coordination agents automate","Coordinating multi-step tasks across agents and tools.");
 addNode("state","State management","agents","skill","state management memory workflow graph","Explicit workflow state so multi-step agents stay predictable and debuggable.");
 addNode("structured","Structured outputs","agents","skill","structured outputs json schema reliable parsing","Schema-shaped LLM outputs that downstream business systems can trust.");
-addNode("ctxpass","Context passing","agents","skill","context passing handoff agents steps","Passing the right context between agent steps.");
-addNode("controlled","Controlled tool execution","agents","skill","controlled tool execution safety guardrails permissions","Tools run under explicit control, which matters when the tools touch accounting data.");
 addNode("multiagent","Multi-agent systems","agents","skill","multi agent systems orchestration routing specialised agents","Multi-agent workflows that route work to specialised tools and agents.");
-addNode("multistep","Multi-step tasks","agents","skill","multi step tasks planning agents automation","Breaking business processes into coordinated, inspectable agent steps.");
+addNode("multistep","Multi-step workflows","agents","skill","multi step tasks workflows planning agents automation","Business processes broken into coordinated, inspectable agent steps.");
+addNode("hitl","Human-in-the-loop","agents","skill","human in the loop approval review oversight workflows","A person approves the steps that matter before the agent acts on them.");
 addNode("rag","RAG","retrieval","skill","rag retrieval augmented generation grounded documents knowledge","RAG pipelines at Colligence Research, from document ingestion to grounded response generation.");
-addNode("ingest","Document ingestion","retrieval","skill","document ingestion parsing loading documents files","Stage 1 of the RAG pipeline: bringing enterprise documents in.");
+addNode("ingest","Document ingestion","retrieval","skill","document ingestion processing parsing loading documents files","Stage 1 of the RAG pipeline: bringing enterprise documents in and processing them.");
 addNode("emb","Embeddings","retrieval","skill","embeddings vectors encode semantic representation","Stage 2: turning text into vectors for semantic retrieval.");
 addNode("vret","Vector retrieval","retrieval","skill","vector retrieval similarity nearest neighbour search","Stage 3: pulling the most relevant passages. The same idea this page runs on.");
 addNode("ctxasm","Context assembly","retrieval","skill","context assembly prompt construction passages","Stage 4: selecting and ordering retrieved passages for the model.");
 addNode("grounded","Grounded generation","retrieval","skill","grounded generation hallucination answers sources factual","Stage 5: answers grounded in retrieved context, not model guesses.");
 addNode("semsearch","Semantic search","retrieval","skill","semantic search meaning query retrieval","Search by meaning, not just keywords.");
-addNode("vdb","Vector databases","retrieval","skill","vector databases store index database","Storage and indexing layer for embeddings.");
+addNode("ctxmgmt","Context management","retrieval","skill","context management memory window conversation history","Keeping the right context in the window, across RAG answers and long voice interviews.");
 addNode("llms","LLMs","models","skill","llms large language models generation llm gpt","The engine under every application on this map.");
 addNode("slm","Small LMs","models","skill","small language model slm built from scratch gpt language model training spark","Built a small language model of my own after long conversations with GPT. Then fine-tuned many more.");
 addNode("cnn","CNN","models","skill","cnn convolutional neural network deep learning vision image classification densenet","A CNN binary classifier on retinal images, from the IEEE paper.");
 addNode("medimg","Medical imaging","models","skill","medical imaging retinal fundus images healthcare diagnosis vision cardiovascular","Retinal (fundus) images as model input for cardiovascular risk prediction.");
 addNode("prompt","Prompt engineering","models","skill","prompt engineering prompting instructions","Designing prompts and instructions for reliable task behaviour.");
-addNode("ft","Fine-tuning","models","skill","fine tuning finetune adapt training domain","Adapting pretrained language models to specialised business tasks.");
-addNode("lora","PEFT / LoRA","models","skill","peft lora adapters parameter efficient fine tuning","Parameter-efficient fine-tuning in the Domain LLM project.");
-addNode("torch","PyTorch","models","skill","pytorch deep learning training torch","Training framework behind the fine-tuning workflows.");
+addNode("ft","Fine-tuning","models","skill","fine tuning finetune adapt training domain","Adapting pretrained language models to domain-specific tasks.");
+addNode("lora","PEFT / LoRA","models","skill","peft lora adapters parameter efficient fine tuning","Parameter-efficient fine-tuning, used in the ERP Audit Assistant.");
+addNode("torch","PyTorch","models","skill","pytorch deep learning training torch","Training framework for model training and fine-tuning.");
 addNode("hf","Hugging Face","models","skill","hugging face transformers models hub","Transformers for model loading, training and inference.");
-addNode("data","Domain datasets","models","skill","dataset data preparation domain training curation","Domain-specific datasets prepared for fine-tuning.");
-addNode("tceval","Test-case evaluation","models","skill","evaluation test cases accuracy instruction following eval benchmark","Responses evaluated on representative test cases for task accuracy and instruction following.");
-addNode("deploy","Model deployment","models","skill","deployment inference serving production devops runtime","Inference integrated into application workflows; deployment configuration with DevOps.");
-addNode("mcp","MCP","finance","skill","mcp model context protocol tools server integration","Model Context Protocol tools that let LLMs operate enterprise systems, at work and in the ERP project.");
-addNode("tally","Tally XML","finance","skill","tally xml erp accounting connector integration","Python connector over Tally's XML interface: retrieve data, run supported operations, extract reports.");
-addNode("entapi","Enterprise APIs","finance","skill","enterprise apis business systems integration external","Agents and tools wired into external business APIs.");
-addNode("tb","Trial Balance","finance","skill","trial balance accounting report validation finance","Report validated through the Tally connector.");
-addNode("pl","Profit & Loss","finance","skill","profit loss p&l accounting report finance","Report validated through the Tally connector.");
-addNode("bs","Balance Sheet","finance","skill","balance sheet accounting report finance","Report validated through the Tally connector.");
+addNode("infer","Model inference","models","skill","model inference serving predictions runtime","Fine-tuned models running inside real application workflows.");
+addNode("deploy","Model deployment","models","skill","deployment inference serving production devops runtime","Getting models from a notebook into production.");
+addNode("mcp","MCP","finance","skill","mcp model context protocol tools server integration","MCP tools that expose enterprise data and business operations to LLMs, at work and in the ERP project.");
+addNode("tally","Tally XML","finance","skill","tally xml erp accounting connector integration","Python integration layer over Tally's XML API: retrieve data, run supported operations, extract reports.");
+addNode("entapi","Enterprise systems","finance","skill","enterprise apis business systems integration external databases","Agents and tools wired into external business systems and APIs.");
+addNode("tb","Trial Balance","finance","skill","trial balance accounting report validation finance","Report extracted and validated through the Tally integration.");
+addNode("pl","Profit & Loss","finance","skill","profit loss p&l accounting report finance","Report extracted and validated through the Tally integration.");
+addNode("bs","Balance Sheet","finance","skill","balance sheet accounting report finance","Report extracted and validated through the Tally integration.");
 addNode("ledger","Ledger","finance","skill","ledger accounting management finance books","Ledger management in the Flutter app, plus ledger report validation.");
-addNode("audit","Audit support","finance","skill","audit support assistant compliance finance","AI-assisted audit support on top of validated reports.");
-addNode("aq","Accounting queries","finance","skill","accounting queries natural language finance questions ask","AI-assisted accounting queries: ask the books in plain language.");
-addNode("freport","Financial reporting","finance","skill","financial reporting reports validation management insights finance","Financial reporting, management insights and financial-report validation.");
+addNode("audit","Audit support","finance","skill","audit support assistant compliance finance","Validated reports that support accounting and audit operations.");
+addNode("aq","AI business queries","finance","skill","accounting queries natural language finance questions ask business","AI-assisted business queries: ask the books in plain language.");
+addNode("freport","Report validation","finance","skill","financial reporting reports validation checking structured data finance","Structured data validation and automated report checking for financial operations.");
 addNode("python","Python","eng","skill","python programming backend scripting","Primary language across every project.");
 addNode("sql","SQL","eng","skill","sql queries relational database","Relational data work since the Code Origin internship.");
-addNode("fastapi","FastAPI","eng","skill","fastapi api backend python service","Python services for AI backends.");
+addNode("fastapi","FastAPI","eng","skill","fastapi api backend python service","Python services for AI backends, including the voice interview agent.");
 addNode("rest","REST APIs","eng","skill","rest apis backend services http api","From the internship onward: REST APIs for web apps and enterprise AI.");
-addNode("pg","PostgreSQL","eng","skill","postgresql postgres database relational","Database for the enterprise AI apps and the ERP assistant.");
+addNode("pg","PostgreSQL","eng","skill","postgresql postgres database relational","Database for the enterprise AI apps, the ERP assistant and the interview agent.");
 addNode("mysql","MySQL","eng","skill","mysql database relational","Relational database experience.");
 addNode("docker","Docker","eng","skill","docker containers deployment devops","Containerised deployment.");
 addNode("git","Git","eng","skill","git version control","Version control.");
 addNode("flutter","Flutter","eng","skill","flutter mobile app ui frontend dart interface","Front-end for the ERP accounting app.");
-addNode("js","JavaScript","eng","skill","javascript web frontend js","Web development.");
+addNode("dart","Dart","eng","skill","dart flutter language mobile","The language behind the Flutter app.");
+addNode("js","JavaScript","eng","skill","javascript web frontend js","Web development, including this site.");
 addNode("ts","TypeScript","eng","skill","typescript web frontend types ts","Typed web development.");
-addNode("langsmith","LangSmith","obs","skill","langsmith tracing observability evals debugging monitoring","Workflow tracing and evaluation: the debugger for agents.");
+addNode("langsmith","LangSmith","obs","skill","langsmith tracing observability evals debugging monitoring","Tracing and evaluation: the debugger for agents.");
 addNode("tracing","Tracing","obs","skill","tracing traces spans observability debug monitoring","Every agent step recorded and inspectable.");
-addNode("wfeval","Workflow evals","obs","skill","workflow evaluations evals testing reliability eval","Evaluations that catch regressions in multi-step workflows.");
-addNode("failure","Failure inspection","obs","skill","failure inspection debugging errors reliability debug","Finding why a tool interaction failed, then fixing it.");
+addNode("wfeval","LLM evaluation","obs","skill","llm evaluation evals testing reliability eval model evaluation","Evaluations that catch regressions in agent workflows and score model answers.");
+addNode("failure","Debugging tool calls","obs","skill","failure inspection debugging errors reliability debug tool interactions","Finding why a tool interaction failed, then fixing it.");
+addNode("webrtc","WebRTC","voice","skill","webrtc real time audio voice streaming browser","Real-time audio between the candidate's browser and the agent.");
+addNode("ws","WebSocket","voice","skill","websocket realtime streaming events socket","Streaming events between the interview UI and the backend.");
+addNode("stt","Speech-to-text","voice","skill","speech to text stt transcription asr voice","The candidate speaks; the agent reads.");
+addNode("tts","Text-to-speech","voice","skill","text to speech tts voice synthesis","The agent answers out loud.");
+addNode("followup","Adaptive follow-ups","voice","skill","adaptive follow up questions interview conversation","Follow-up questions that depend on what the candidate just said.");
+addNode("assess","Answer assessment","voice","skill","answer assessment scoring relevance correctness completeness feedback report","Scores each answer for relevance, technical correctness and completeness, then writes the report.");
+addNode("jdmatch","Résumé + JD analysis","voice","skill","resume job description analysis personalised questions candidate","Reads the résumé and the job description to write personalised questions.");
 
 const EDGES_OF = {
-  vijay:["colligence","codeorigin","svit","p_agents","p_erp","p_lora","p_paper"],
+  vijay:["colligence","codeorigin","svit","p_voice","p_erp","p_paper"],
   svit:["p_paper","slm"],
-  colligence:["python","llms","rest","pg","adk","langgraph","langchain","toolcall","state","rag","ingest","emb","vret","ctxasm","grounded","mcp","entapi","freport","langsmith","tracing"],
+  colligence:["python","llms","rest","pg","adk","langgraph","langchain","toolcall","state","structured","multiagent","multistep","orch","hitl","rag","ingest","emb","vret","ctxasm","grounded","semsearch","ctxmgmt","mcp","entapi","freport","prompt","langsmith","tracing","wfeval","failure"],
   codeorigin:["rest","sql"],
   p_paper:["cnn","medimg"],
-  p_agents:["multiagent","python","adk","langgraph","langchain","mcp","langsmith","multistep","toolcall","state","structured","ctxpass","controlled","wfeval","failure","entapi","orch","tracing"],
-  p_erp:["flutter","python","pg","tally","mcp","llms","tb","pl","bs","ledger","audit","aq","freport"],
-  p_lora:["python","torch","hf","lora","ft","data","tceval","deploy","llms"]
+  p_erp:["flutter","dart","python","pg","tally","mcp","llms","lora","ft","torch","hf","infer","deploy","tb","pl","bs","ledger","audit","aq","freport"],
+  p_voice:["python","fastapi","langgraph","llms","pg","webrtc","ws","stt","tts","followup","assess","jdmatch","ctxmgmt","wfeval"]
 };
 /* project / org nodes → detail document */
-const NODE_DOC = {vijay:"about", svit:"paper", colligence:"coll", codeorigin:"intern", p_agents:"agentsP", p_erp:"erp", p_lora:"lora", p_paper:"paper"};
+const NODE_DOC = {vijay:"about", svit:"paper", colligence:"coll", codeorigin:"intern", p_voice:"voice", p_erp:"erp", p_paper:"paper"};
 
 /* ===== 02 the tour (scroll chapters) ===== */
 const CHAPTERS = [
-  {k:"agents", title:"Agents that do real work.", focus:"p_agents", doc:"agentsP",
-   body:"At Colligence Research I build agent workflows on <b>Google ADK</b>, <b>LangGraph</b> and <b>LangChain</b>: modular agents that plan multi-step tasks, call specialised tools and talk to external business APIs, with explicit state, structured outputs and controlled tool execution.",
-   flow:["plan","call tools","update state","structured output"], chips:["adk","langgraph","langchain","toolcall","state","structured"],
-   ev:"Project · Enterprise Agent Orchestration & Workflow Automation", say:"Agents: plan, call tools, keep state. My kind of people."},
+  {k:"agents", title:"Agents that do real work.", focus:"langgraph", doc:"coll",
+   body:"At Colligence Research I design multi-step agent workflows on <b>Google ADK</b>, <b>LangGraph</b> and <b>LangChain</b>: tool calling, explicit state management, structured outputs and integrations with external business systems, with a human in the loop where it matters.",
+   flow:["plan","call tools","update state","human check","output"], chips:["adk","langgraph","langchain","toolcall","state","multiagent"],
+   ev:"Experience · Colligence Research, Feb 2025 – now", say:"Agents: plan, call tools, keep state. My kind of people."},
   {k:"retrieval", title:"Answers grounded in documents.", focus:"rag", doc:"coll",
-   body:"I build <b>RAG pipelines</b> end to end, so the model answers from the company's own documents instead of guessing: ingestion, embeddings, vector retrieval, context assembly and grounded response generation.",
+   body:"I build <b>RAG pipelines</b> end to end, so the model answers from the company's own documents instead of guessing: document ingestion, embedding generation, vector retrieval, context assembly and knowledge-grounded responses.",
    flow:["ingest","embed","retrieve","assemble","ground"], chips:["rag","ingest","emb","vret","ctxasm","grounded"],
    ev:"Experience · Colligence Research, Feb 2025 – now", say:"RAG: answers from documents, not vibes."},
   {k:"finance", title:"LLMs, meet the ledger.", focus:"p_erp", doc:"erp",
-   body:"A Python connector over <b>Tally</b>'s XML interface, exposed as <b>MCP</b> tools, lets an LLM retrieve financial data, run supported operations and extract reports. Trial Balance, P&amp;L, Balance Sheet and Ledger reports are validated, with AI-assisted accounting queries and audit support in a Flutter app.",
+   body:"A Python integration layer connects <b>Tally ERP</b> to AI applications through <b>MCP</b> tools: structured financial data retrieval and supported accounting operations. Trial Balance, P&amp;L, Balance Sheet and Ledger reports are extracted and validated, and a Flutter app adds ledger management and AI-assisted business queries.",
    flow:["Tally XML","MCP tools","LLM","validate","audit"], chips:["mcp","tally","tb","pl","bs","ledger","audit"],
    ev:"Project · AI-Powered ERP Accounting Intelligence & Audit Assistant", say:"LLMs + Tally via MCP. Accounting can't hallucinate."},
+  {k:"voice", title:"An interviewer you can talk to.", focus:"p_voice", doc:"voice",
+   body:"In progress: a <b>real-time voice interview agent</b>. It reads the candidate's résumé and the job description, asks personalised questions by voice over <b>WebRTC</b>, adapts its follow-ups, and scores every answer for relevance, correctness and completeness.",
+   flow:["résumé + JD","questions","voice","follow-up","assess"], chips:["webrtc","ws","stt","tts","langgraph","fastapi"],
+   ev:"Project · Real-Time AI Voice Interview & Assessment Agent · in progress", say:"Voice interviews in real time. Still training this one."},
   {k:"models", title:"From a CNN paper to LoRA.", focus:"p_paper", doc:"paper",
-   body:"It started with a <b>CNN</b> that predicts cardiovascular risk from retinal images, published at <b>IEEE ICCTDC 2025</b>. Today it's domain datasets and <b>PEFT/LoRA</b> fine-tuning with PyTorch and Hugging Face, evaluated on representative test cases and shipped with DevOps.",
-   flow:["retina","CNN","risk","→ LoRA","deploy"], chips:["cnn","medimg","slm","lora","torch","hf"],
-   ev:"IEEE paper · Domain-Specific LLM Fine-Tuning & Inference System", say:"Published at IEEE, then fine-tuning LLMs. Range!"},
-  {k:"obs", title:"Every step, traced.", focus:"langsmith", doc:"agentsP",
-   body:"An agent you can't trace is an agent you can't trust. I use <b>LangSmith</b> tracing and workflow evaluations to debug tool interactions, inspect failures and improve workflow reliability.",
+   body:"It started with a <b>CNN</b> that predicts cardiovascular risk from retinal images, published at <b>IEEE ICCTDC 2025</b>. Today it's <b>PEFT/LoRA</b> fine-tuning with PyTorch and Hugging Face: adapting pretrained models to domain tasks and running their inference inside real applications.",
+   flow:["retina","CNN","risk","→ LoRA","inference"], chips:["cnn","medimg","slm","lora","torch","hf"],
+   ev:"IEEE paper · ERP Audit Assistant (PEFT/LoRA)", say:"Published at IEEE, then fine-tuning LLMs. Range!"},
+  {k:"obs", title:"Every step, traced.", focus:"langsmith", doc:"coll",
+   body:"An agent you can't trace is an agent you can't trust. I use <b>LangSmith</b> tracing and evaluation to inspect agent execution, debug tool interactions and improve workflow reliability.",
    flow:["run","trace","evaluate","fix"], chips:["langsmith","tracing","wfeval","failure"],
-   ev:"Colligence Research · Agent Orchestration project", say:"Everything's traced in LangSmith. Even me."},
+   ev:"Experience · Colligence Research", say:"Everything's traced in LangSmith. Even me."},
   {k:"eng", title:"Built on solid backends.", focus:"python", doc:"intern",
-   body:"<b>Python</b>, SQL, FastAPI and REST APIs over PostgreSQL and MySQL, containerised with Docker, with Flutter when the product needs an app. It started at Code Origin, building REST APIs and relational-database backends.",
+   body:"<b>Python</b>, SQL, FastAPI and REST APIs over PostgreSQL and MySQL, containerised with Docker, with Flutter and Dart when the product needs an app. It started at Code Origin: REST API endpoints, relational databases and server-side business logic.",
    flow:["API","database","container","app"], chips:["python","fastapi","rest","pg","docker","flutter"],
    ev:"Experience · Code Origin, Backend Developer Intern, 2023–24", say:"APIs and Postgres: the boring parts that keep agents alive."}
 ];
@@ -215,19 +223,18 @@ const JOURNEY = [
 const RANKS = ["AI Engineer Intern","AI Engineer","AI Product Engineer"];
 
 /* ===== 04 the detail (attention reader) ===== */
-const GROUPS = {me:"About", svit:"SVIT", paper:"IEEE paper", coll:"Colligence", intern:"Code Origin", agentsP:"Agent Orchestration", erp:"ERP Audit Assistant", lora:"Domain LLM"};
-const GROUP_DOC = {me:"about", svit:"about", paper:"paper", coll:"coll", intern:"intern", agentsP:"agentsP", erp:"erp", lora:"lora"};
+const GROUPS = {me:"About", svit:"SVIT", paper:"IEEE paper", coll:"Colligence", intern:"Code Origin", voice:"Voice Agent", erp:"ERP Audit Assistant"};
+const GROUP_DOC = {me:"about", svit:"about", paper:"paper", coll:"coll", intern:"intern", voice:"voice", erp:"erp"};
 // [aliases (|), semantic tags, groups, chain:order, detail]
 const VOCAB = [
-  ["Vijay","me","me","","That's me: an AI Product Engineer building business-oriented AI with agents, retrieval and enterprise integrations."],
+  ["Vijay","me","me","","That's me: an AI Product Engineer building LLM-powered applications, agentic systems and enterprise AI."],
   ["AI Product Engineer|Product Engineer","me agents enterprise","me coll","career:6","AI Product Engineer at Colligence Research: recently promoted from AI Engineer."],
   ["AI Engineer","me agents models","coll","career:5","Full-time AI Engineer at Colligence Research after the internship."],
-  ["engineer","me agents models","me coll","","AI engineering at Colligence Research since Feb 2025."],
   ["Bangalore|Bengaluru","me","me","","Based in Bengaluru, Karnataka."],
   ["Sai Vidya Institute of Technology|SVIT","me","me svit paper","career:0","B.E. Information Science, Sai Vidya Institute of Technology, Bengaluru. Graduated July 2025 with a CGPA of 8.6/10."],
   ["GPT","models agents","me","career:2","Where it started: long conversations with GPT about how language models work."],
   ["small language model|SLM","models training","me","career:3","A small language model of my own, built after those GPT conversations."],
-  ["fine-tuned","models training","me lora","career:3","After the first SLM I fine-tuned many more models."],
+  ["fine-tuned","models training","me erp","career:3","After the first SLM I fine-tuned many more models."],
   ["project mates","me","paper svit","","Co-authors: Anisha Gazi, Sanjana Gopal Hegde, Vineetha Maiya U and Priya Arundhati."],
   ["IEEE","eval vision","paper me","career:4","Published in the 2025 International Conference on Computing Technologies & Data Communication (ICCTDC), on IEEE Xplore."],
   ["ICCTDC 2025","eval me","paper","career:4","International Conference on Computing Technologies & Data Communication, 4–5 July 2025, Hassan, India."],
@@ -249,90 +256,91 @@ const VOCAB = [
   ["web GUI","app backend","paper","paper:4","A web interface where healthcare professionals upload retinal images."],
   ["healthcare professionals","health","paper","paper:5","The intended users: clinicians screening for early risk."],
   ["non-invasive","health","paper","","No blood test, no procedure: just a photo of the retina."],
-  ["agents|agent workflows","agents","coll agentsP","","Modular agent workflows that coordinate multi-step tasks and call external business APIs."],
-  ["Google ADK","agents framework","coll agentsP","","Google's Agent Development Kit, one of my main orchestration frameworks."],
-  ["LangGraph","agents framework state","coll agentsP","","Stateful agent graphs: workflow state, context passing, controlled tool execution."],
-  ["LangChain","agents framework models","coll agentsP","","LLM application framework, used alongside ADK and LangGraph."],
-  ["plan","agents","agentsP","agent:0","Agents break a business task into coordinated, inspectable steps."],
-  ["multi-step tasks","agents","agentsP","agent:0","Coordinating multi-step business tasks across specialised agents."],
-  ["tools|tool calling","agents integration","coll agentsP","agent:1","Tool calling into specialised tools and enterprise APIs."],
-  ["controlled execution|controlled tool execution","agents integration eval","agentsP","agent:1","Every tool runs under explicit control, which matters when tools touch business data."],
-  ["business APIs|enterprise apis","integration enterprise backend","coll agentsP","agent:1","External business APIs and systems that agents read from and act on."],
-  ["state|state management","agents state","coll agentsP","agent:2","Explicit workflow state so multi-step agents stay predictable and debuggable."],
-  ["structured|structured outputs","agents state eval","agentsP","agent:2","Structured outputs that downstream business systems can trust."],
-  ["context passing","agents state","agentsP","agent:2","Passing the right context between agent steps."],
-  ["traces|trace|tracing","obs eval agents","coll agentsP","agent:3","Tracing to debug tool interactions and inspect failures."],
-  ["workflow","agents obs","coll agentsP","agent:3","Multi-step workflows, made reliable with traces and evals."],
-  ["workflow evals","eval obs","agentsP","agent:4","Workflow evaluations that catch failures in multi-step agent runs."],
-  ["LangSmith","obs eval framework","coll agentsP","agent:4","LangSmith: workflow tracing and evaluation. The debugger for agents."],
-  ["reliability","eval obs","agentsP","agent:5","The point of all that tracing: agents that work every time, not just in the demo."],
-  ["Enterprise Agent Orchestration","agents enterprise","agentsP","","Project: Enterprise Agent Orchestration & Workflow Automation."],
-  ["MCP","integration agents finance","coll erp agentsP","erp:2","Model Context Protocol tools that let LLMs operate enterprise systems."],
+  ["agents|agent workflows","agents","coll","agent:1","Multi-step agent workflows that call tools and external business systems."],
+  ["multi-step","agents","coll","agent:0","Business tasks broken into coordinated, inspectable steps."],
+  ["Google ADK","agents framework","coll","","Google's Agent Development Kit, one of my main orchestration frameworks."],
+  ["LangGraph","agents framework state","coll voice","","Stateful agent graphs: at work, and for the voice agent's conversation flow."],
+  ["LangChain","agents framework models","coll","","LLM application framework, used alongside ADK and LangGraph."],
+  ["tools|tool calling","agents integration","coll","agent:2","Tool calling into specialised tools and enterprise systems."],
+  ["business systems|enterprise apis","integration enterprise backend","coll","agent:2","External business systems and APIs that agents read from and act on."],
+  ["state|state management","agents state","coll","agent:3","Explicit workflow state so multi-step agents stay predictable and debuggable."],
+  ["traces|trace|tracing","obs eval agents","coll","agent:4","Tracing to inspect agent execution and debug tool interactions."],
+  ["workflow","agents obs","coll","agent:4","Multi-step workflows, made reliable with traces and evals."],
+  ["evaluation","eval obs","coll voice","agent:5","Evaluation runs that show whether a change made the workflow better or worse."],
+  ["LangSmith","obs eval framework","coll","agent:5","LangSmith: tracing and evaluation. The debugger for agents."],
+  ["reliable|reliability","eval obs","coll","agent:6","The point of all that tracing: agents that work every time, not just in the demo."],
+  ["MCP","integration agents finance","coll erp","erp:2","MCP tools that expose enterprise data and business operations to LLMs."],
   ["RAG","retrieval","coll","","Retrieval-augmented generation pipelines, built end to end at Colligence Research."],
-  ["ingestion|document ingestion","retrieval data","coll","rag:0","RAG stage 1: document ingestion."],
-  ["embeddings","retrieval models","coll","rag:1","RAG stage 2: embeddings for semantic search."],
+  ["ingestion|document ingestion","retrieval data","coll","rag:0","RAG stage 1: document ingestion and processing."],
+  ["embeddings","retrieval models","coll","rag:1","RAG stage 2: embedding generation for semantic search."],
   ["retrieval|vector retrieval","retrieval","coll","rag:2","RAG stage 3: vector retrieval of the most relevant passages."],
   ["context|context assembly","retrieval state","coll","rag:3","RAG stage 4: context assembly for the model."],
-  ["grounded|grounded responses|grounded generation","retrieval eval","coll","rag:4","RAG stage 5: grounded response generation. Answers come from sources."],
-  ["LLMs|LLM","models agents retrieval","coll erp","erp:3","The engine under everything, wired into real business systems."],
-  ["Tally|tally xml","finance integration","erp","erp:0","Tally ERP, reached through a Python connector over its XML interface."],
-  ["XML interface","integration finance backend","erp","erp:1","Tally's XML interface: the protocol the Python connector speaks."],
-  ["retrieve financial data","finance integration retrieval","erp","erp:4","An MCP tool capability: pull financial data from Tally."],
-  ["execute supported operations","finance integration agents","erp","erp:4","MCP tools that run supported accounting operations."],
-  ["extract reports","finance integration data","erp","erp:4","MCP tools that extract reports for validation."],
-  ["validated|validate|financial-report validation","finance eval","erp coll","erp:5","Financial-report validation: Trial Balance, P&L, Balance Sheet, Ledger."],
-  ["Trial Balance|trial balances","finance","erp","erp:6","Trial Balance reports, validated through the connector."],
-  ["Profit & Loss","finance","erp","erp:6","Profit & Loss reports, validated through the connector."],
-  ["Balance Sheet|balance sheets","finance","erp","erp:6","Balance Sheet reports, validated through the connector."],
-  ["Ledger|ledgers","finance data","erp","erp:6","Ledger reports, validated through the connector."],
-  ["AI-assisted queries|accounting queries","finance models agents","erp","erp:7","Ask the books in plain language: AI-assisted accounting queries."],
-  ["audit support","finance eval","erp","erp:7","AI-assisted audit support on top of validated reports."],
+  ["grounded|grounded responses|grounded generation","retrieval eval","coll","rag:4","RAG stage 5: knowledge-grounded responses. Answers come from sources."],
+  ["structured data validation","finance eval data","coll erp","","Validating structured financial data before anyone relies on it."],
+  ["report checking","finance eval","coll erp","","Automated report-checking workflows for financial operations."],
+  ["LLMs|LLM","models agents retrieval","coll erp voice","erp:3","The engine under everything, wired into real business systems."],
+  ["Tally","finance integration","erp","erp:0","Tally ERP, reached through a Python integration layer over its XML API."],
+  ["XML API|XML interface","integration finance backend","erp","erp:1","Tally's XML API: the protocol the integration layer speaks."],
+  ["retrieve financial data","finance integration retrieval","erp","erp:4","An MCP tool capability: pull structured financial data from Tally."],
+  ["supported operations","finance integration agents","erp","erp:4","MCP tools that run supported accounting operations."],
+  ["report extraction","finance integration data","erp","erp:5","Pulling reports out of Tally for validation."],
+  ["validated|validate|validation","finance eval","erp coll","erp:5","Report validation: Trial Balance, P&L, Balance Sheet, Ledger."],
+  ["Trial Balance","finance","erp","erp:6","Trial Balance reports, extracted and validated."],
+  ["Profit & Loss","finance","erp","erp:6","Profit & Loss reports, extracted and validated."],
+  ["Balance Sheet","finance","erp","erp:6","Balance Sheet reports, extracted and validated."],
+  ["Ledger|ledgers","finance data","erp","erp:6","Ledger reports, extracted and validated."],
+  ["audit support","finance eval","erp","erp:7","Validated reports that support accounting and audit operations."],
+  ["PEFT/LoRA|LoRA","models training","erp","ft:1","PEFT/LoRA: parameter-efficient fine-tuning of pretrained models."],
+  ["fine-tuning|fine-tune","models training","erp","ft:0","Adapting pretrained language models to domain-specific tasks."],
+  ["inference","models backend","erp","ft:2","Model inference integrated into the application workflows."],
+  ["AI-assisted queries|business queries","finance models agents","erp","erp:7","Ask the books in plain language: AI-assisted business queries."],
   ["ERP Audit Assistant","finance enterprise app","erp","","Project: AI-Powered ERP Accounting Intelligence & Audit Assistant."],
-  ["Flutter","app backend","erp","","Flutter front-end for the accounting app."],
+  ["Flutter","app backend","erp","","Flutter (Dart) front-end for the accounting app."],
   ["ledger management","finance app data","erp","","Ledger management in the Flutter app."],
-  ["accounting workflows","finance agents","erp","","Accounting workflows inside the app."],
-  ["financial reporting","finance data","erp coll","","Financial reporting and report extraction."],
-  ["management insights","finance data","erp","","Management insights on top of validated financial data."],
-  ["accounting operations","finance agents","coll","","Accounting operations implemented through MCP tools at work."],
-  ["PostgreSQL","backend data","coll erp","","PostgreSQL under the enterprise AI apps and the ERP assistant."],
-  ["Python","backend","coll erp lora agentsP","","Primary language across every project."],
-  ["REST APIs","backend integration","coll intern","","REST APIs, from my internship to enterprise AI backends."],
+  ["accounting workflows","finance agents","erp coll","","Business and accounting workflows, automated."],
+  ["financial reporting","finance data","erp","","Financial reporting inside the app."],
+  ["PostgreSQL","backend data","coll erp voice","","PostgreSQL under the enterprise AI apps, the ERP assistant and the interview agent."],
+  ["Python","backend","coll erp voice","","Primary language across every project."],
+  ["REST APIs|REST API","backend integration","coll intern","","REST APIs, from my internship to enterprise AI backends."],
   ["relational databases|databases","backend data","intern","","Relational databases integrated into web backends."],
   ["backend developer intern","me backend","intern","career:1","My first role: Backend Developer Intern at Code Origin."],
   ["backend functionality","backend","intern","","Backend functionality for web applications."],
+  ["server-side business logic","backend","intern","","Server-side business logic, database operations and data handling."],
   ["web applications","backend app","intern","","The web applications those backends served."],
   ["enterprise AI applications","enterprise models agents","coll","","Enterprise AI applications with Python, LLMs, REST APIs and PostgreSQL."],
-  ["fine-tuning|fine-tune","models training","lora","ft:1","Fine-tuning workflows for specialised business tasks."],
-  ["PyTorch","models training framework","lora","ft:2","Training framework behind the fine-tuning work."],
-  ["Hugging Face Transformers|Hugging Face","models framework","lora","ft:2","Hugging Face Transformers for loading, training and inference."],
-  ["PEFT/LoRA|LoRA|peft / lora","models training","lora","ft:2","PEFT/LoRA parameter-efficient fine-tuning."],
-  ["evaluated|evaluate","eval models","lora agentsP","ft:3","Responses evaluated for task accuracy and instruction following."],
-  ["representative test cases|test cases|test-case evaluation","eval data","lora","ft:3","Representative test cases: the eval set for the fine-tuned model."],
-  ["task accuracy","eval","lora","ft:4","Metric one: did the model do the task right?"],
-  ["instruction following","eval models","lora","ft:4","Metric two: did it follow the instructions?"],
-  ["inference","models backend","lora","ft:5","Model inference integrated into application workflows."],
-  ["application workflows","backend agents","lora","ft:5","Where the fine-tuned model actually gets used."],
-  ["deployment|deploy|model deployment","backend models","lora","ft:6","Deployment configuration, worked out with DevOps."],
-  ["DevOps","backend","lora","ft:6","Collaborated with DevOps teams on deployment and runtime readiness."],
-  ["runtime readiness","backend eval","lora","ft:7","Making sure the model is ready to serve in production."],
-  ["domain LLM","models training","lora","","Project: Domain-Specific LLM Fine-Tuning & Inference System."],
-  ["pretrained model","models","lora","ft:0","The starting point: a pretrained language model."],
-  ["specialised business tasks","models enterprise","lora","","The target: specialised business tasks."],
-  ["domain datasets","data training","lora","ft:0","Domain-specific datasets prepared for fine-tuning."]
+  ["Voice Interview Agent","voice agents app","voice me","","Project, in progress: Real-Time AI Voice Interview & Assessment Agent."],
+  ["in progress","voice","voice","","Still being built. The design is done; the pieces are coming together."],
+  ["résumé|resume","voice data","voice","voice:0","Input one: the candidate's résumé."],
+  ["job description","voice data","voice","voice:0","Input two: the job description the candidate applied for."],
+  ["personalised questions","voice agents","voice","voice:1","Interview questions generated for this candidate and this role."],
+  ["technical","voice eval","voice","voice:1","Technical questions drawn from the job's requirements."],
+  ["behavioural","voice","voice","voice:1","Behavioural questions about how the candidate works."],
+  ["real time","voice backend","voice","","The interview happens live, by voice."],
+  ["WebRTC","voice backend integration","voice","voice:2","WebRTC carries the live audio."],
+  ["WebSocket","voice backend integration","voice","voice:2","WebSocket streams events between the UI and the backend."],
+  ["speech-to-text","voice models","voice","voice:2","The candidate's speech, transcribed for the model."],
+  ["text-to-speech","voice models","voice","voice:3","The agent's reply, spoken out loud."],
+  ["context management","voice state retrieval","voice","voice:3","Keeping the whole conversation in view across a long interview."],
+  ["adaptive follow-up questions","voice agents","voice","voice:3","Follow-ups that depend on what the candidate just said."],
+  ["FastAPI","backend voice","voice","","FastAPI serves the interview backend."],
+  ["evaluation pipeline","voice eval","voice","voice:4","The pipeline that scores each answer."],
+  ["relevance","eval voice","voice","voice:5","Score one: did the answer address the question?"],
+  ["technical correctness","eval voice","voice","voice:5","Score two: was it right?"],
+  ["completeness","eval voice","voice","voice:5","Score three: did it cover everything?"],
+  ["structured feedback","voice eval data","voice","voice:6","Feedback the candidate and the recruiter can both read."],
+  ["assessment report","voice eval data","voice","voice:6","The final report on the candidate."]
 ];
 const DOCS = [
   {id:"about", name:"The story", kind:"origin → now",
-   text:"I'm {Vijay}, an {AI Product Engineer} in {Bengaluru}. It started at {Sai Vidya Institute of Technology}, talking to {GPT} until I built my own {small language model} and {fine-tuned} many more. With my {project mates} I published an {IEEE} paper: a {CNN} that predicts {cardiovascular risk} from {retinal images}. In Feb 2025 I joined {Colligence} Research as an {intern}. Now I build {agents} with {Google ADK}, {LangGraph} and {LangChain}, {RAG} pipelines that stay {grounded}, and {MCP} tools that let {LLMs} {validate} {ledgers} in {Tally}. I {trace} every {workflow} in {LangSmith}. Next: the {next hard problem}."},
+   text:"I'm {Vijay}, an {AI Product Engineer} in {Bengaluru}. It started at {Sai Vidya Institute of Technology}, talking to {GPT} until I built my own {small language model} and {fine-tuned} many more. With my {project mates} I published an {IEEE} paper: a {CNN} that predicts {cardiovascular risk} from {retinal images}. In Feb 2025 I joined {Colligence} Research as an {intern}. Now I build {agents} with {Google ADK}, {LangGraph} and {LangChain}, {RAG} pipelines that stay {grounded}, and {MCP} tools that let {LLMs} {validate} {ledgers} in {Tally}. I {trace} every {workflow} in {LangSmith}, and I'm building a {Voice Interview Agent}. Next: the {next hard problem}."},
   {id:"paper", name:"IEEE paper", kind:"ICCTDC 2025",
    text:"Our {IEEE} paper, {Cardiovascular Risk Prediction System Using Retinal Images}, was presented at {ICCTDC 2025} in {Hassan} with my {project mates} from {SVIT}. A {CNN} {binary classifier} built around {DenseNet121} reads {blood vessel structures} and {anomalies} in {retinal images} to predict {cardiovascular risk}. A {web GUI} lets {healthcare professionals} upload a scan and get a {risk prediction}. It reached {95% accuracy}, and it's {non-invasive}: just a photo of the eye."},
-  {id:"agentsP", name:"Agent Orchestration", kind:"project",
-   text:"{Enterprise Agent Orchestration} is about {agents} that finish real work. Written in {Python} on {Google ADK}, {LangGraph} and {LangChain}, its modular workflows {plan} {multi-step tasks}, invoke specialised {tools} and call external {business APIs} through {MCP}. {State} is managed explicitly, outputs are {structured}, {context passing} links the steps, and every tool runs under {controlled execution}. When something breaks, {LangSmith} {traces} and {workflow evals} show where, so failures get inspected and {reliability} goes up."},
-  {id:"erp", name:"ERP Audit Assistant", kind:"project",
-   text:"The {ERP Audit Assistant} pairs a {Flutter} app for {ledger management}, {accounting workflows}, {financial reporting} and {management insights} with a {Python} connector over {Tally}'s {XML interface}. Exposed as {MCP} tools, it lets an {LLM} {retrieve financial data}, {execute supported operations} and {extract reports}. {Trial Balance}, {Profit & Loss}, {Balance Sheet} and {Ledger} reports are {validated}, and {AI-assisted queries} add {audit support} on top, with {PostgreSQL} underneath."},
-  {id:"lora", name:"Domain LLM", kind:"project",
-   text:"The {domain LLM} project adapts a {pretrained model} to {specialised business tasks}. I prepared {domain datasets} and {fine-tuning} workflows with {PyTorch}, {Hugging Face Transformers} and {PEFT/LoRA}, {evaluated} responses on {representative test cases} for {task accuracy} and {instruction following}, then integrated {inference} into {application workflows} and worked with {DevOps} on {deployment} and {runtime readiness}."},
   {id:"coll", name:"Colligence", kind:"Feb 2025 – now",
-   text:"At {Colligence Research} I went from {intern} to {AI Engineer} to {AI Product Engineer}. I develop {enterprise AI applications} with {Python}, {LLMs}, {REST APIs} and {PostgreSQL}; build {agent workflows} on {Google ADK}, {LangGraph} and {LangChain} with {tool calling} and {state management}; build {RAG} pipelines from {document ingestion} and {embeddings} to {retrieval}, {context assembly} and {grounded responses}; and wire {MCP} into {accounting operations} and {financial-report validation}, traced end to end in {LangSmith}."},
+   text:"At {Colligence Research} I went from {intern} to {AI Engineer} to {AI Product Engineer}. I develop {enterprise AI applications} with {Python}, {LLMs}, {REST APIs} and {PostgreSQL} that automate business and {accounting workflows}. I design {multi-step} {agent workflows} on {Google ADK}, {LangGraph} and {LangChain}, with {tool calling}, {state management} and integrations with external {business systems}. I build {RAG} pipelines from {document ingestion} and {embeddings} to {vector retrieval}, {context assembly} and {grounded responses}, and {MCP} integrations that expose enterprise data and operations as tools. {Structured data validation} and automated {report checking} support financial operations, and {LangSmith} {tracing} and {evaluation} keep every {workflow} {reliable}."},
+  {id:"voice", name:"Voice Agent", kind:"project · in progress",
+   text:"The {Voice Interview Agent} is {in progress}. It reads a candidate's {résumé} and the {job description} to generate {personalised questions}, both {technical} and {behavioural}. The interview runs in {real time} over {WebRTC} and {WebSocket}: {speech-to-text} in, {text-to-speech} out, with {context management} and {adaptive follow-up questions} built on {LangGraph} and {FastAPI}. An {evaluation pipeline} scores every answer for {relevance}, {technical correctness} and {completeness}, then writes {structured feedback} and an {assessment report} into {PostgreSQL}."},
+  {id:"erp", name:"ERP Audit Assistant", kind:"project",
+   text:"The {ERP Audit Assistant} connects {Tally} ERP to AI applications. A {Python} integration layer over Tally's {XML API}, exposed as {MCP} tools, lets {LLMs} {retrieve financial data} and run {supported operations}. {Report extraction} and {validation} cover {Trial Balance}, {Profit & Loss}, {Balance Sheet} and {Ledger} reports for {audit support}. Pretrained models are adapted with {PEFT/LoRA} {fine-tuning}, and their {inference} runs inside the workflows. A {Flutter} app handles {ledger management}, {accounting workflows}, {financial reporting} and {AI-assisted queries}, with {PostgreSQL} underneath."},
   {id:"intern", name:"Code Origin", kind:"2023–24",
-   text:"At {Code Origin} (Nov 2023 – Jan 2024) I was a {backend developer intern}. I developed {REST APIs}, integrated {relational databases} and implemented {backend functionality} for {web applications}. Everything I've built since stands on that foundation."}
+   text:"At {Code Origin} (Nov 2023 – Jan 2024) I was a {backend developer intern}. I developed {REST API} endpoints, integrated {relational databases} to support {backend functionality} for {web applications}, and implemented {server-side business logic}, database operations and data handling. Everything I've built since stands on that foundation."}
 ];

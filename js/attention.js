@@ -183,7 +183,7 @@ const Att = (() => {
   function findFor(node){
     if (NODE_DOC[node.id]) return {doc:NODE_DOC[node.id]};
     const k = lookup(node.label); if (!KEY[node.label.toLowerCase()]) return null;
-    for (const d of ["about","paper","coll","agentsP","erp","lora","intern"]){
+    for (const d of DOCS.map(x => x.id)){
       const doc = DOCS.find(x => x.id === d); const labels = [...doc.text.matchAll(/\{([^}]+)\}/g)].map(m => lookup(m[1]).key);
       if (labels.includes(k.key)) return {doc:d, tok:node.label};
     }
